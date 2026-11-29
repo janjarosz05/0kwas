@@ -1,0 +1,2 @@
+190 6617519208464295037527782616318420102084094 no prime<=k divides C(n,k): True smooth i: [94] i/k=[0.49] claimed def 1
+190 6617519208464295037527782616318420102084095 no prime<=k divides C(n,k): True smooth i: [95] i/k=[0.5] claimed def 1

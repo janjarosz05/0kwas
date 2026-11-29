@@ -1,0 +1,1 @@
+162 4850318488529659520035327155022818 no prime<=k divides C(n,k): True smooth i: [81] i/k=[0.5] claimed def 1

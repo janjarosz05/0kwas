@@ -1,0 +1,74 @@
+03:49:17 start k=190
+03:49:17 start k=171
+03:49:17 start k=172
+04:04:38 end k=172 rc=0 921s pairs=0 DONE 172 0 4.91e+10
+04:04:38 start k=173
+04:05:18 end k=171 rc=0 961s pairs=0 DONE 171 0 4.22e+10
+04:05:18 start k=174
+04:08:23 end k=173 rc=0 225s pairs=0 DONE 173 0 1.53e+10
+04:08:23 start k=175
+04:11:18 end k=174 rc=0 360s pairs=0 DONE 174 0 2.63e+10
+04:11:18 start k=176
+04:18:08 end k=175 rc=0 585s pairs=0 DONE 175 0 4.54e+10
+04:18:08 start k=177
+04:36:28 end k=177 rc=0 1100s pairs=0 DONE 177 0 8.29e+10
+04:36:28 start k=178
+04:38:34 end k=176 rc=0 1636s pairs=0 DONE 176 0 1.16e+11
+04:38:34 start k=179
+04:45:44 end k=179 rc=0 430s pairs=0 DONE 179 0 1.76e+10
+04:45:44 start k=180
+04:59:40 end k=178 rc=0 1392s pairs=0 DONE 178 0 5.6e+10
+04:59:40 start k=181
+05:10:22 end k=181 rc=0 642s pairs=0 DONE 181 0 3.49e+10
+05:10:22 start k=182
+05:22:29 end k=180 rc=0 2205s pairs=0 DONE 180 0 9.81e+10
+05:22:29 start k=183
+05:25:15 end k=190 rc=0 5758s pairs=2 DONE 190 2 4.65e+11
+05:25:15 start k=184
+05:35:16 end k=182 rc=0 1494s pairs=0 DONE 182 0 7.74e+10
+05:35:16 start k=185
+05:41:16 end k=183 rc=0 1127s pairs=0 DONE 183 0 6.47e+10
+05:41:16 start k=186
+05:52:13 end k=184 rc=0 1619s pairs=0 DONE 184 0 9.85e+10
+05:52:13 start k=187
+05:58:24 end k=185 rc=0 1388s pairs=0 DONE 185 0 8.55e+10
+05:58:24 start k=188
+06:14:01 end k=186 rc=0 1965s pairs=0 DONE 186 0 1.33e+11
+06:14:01 start k=189
+06:25:28 end k=187 rc=0 1995s pairs=0 DONE 187 0 1.52e+11
+06:25:28 start k=191
+06:35:09 end k=188 rc=0 2205s pairs=0 DONE 188 0 1.73e+11
+06:35:09 start k=192
+06:55:02 end k=191 rc=0 1774s pairs=0 DONE 191 0 1.6e+11
+06:55:02 start k=193
+07:08:04 end k=189 rc=0 3243s pairs=0 DONE 189 0 2.66e+11
+07:08:04 start k=194
+07:20:25 end k=193 rc=0 1522s pairs=0 DONE 193 0 1.7e+11
+07:20:25 start k=195
+07:32:56 end k=194 rc=0 1492s pairs=0 DONE 194 0 1.04e+11
+07:32:56 start k=196
+07:56:41 end k=192 rc=0 4892s pairs=0 DONE 192 0 5.29e+11
+07:56:41 start k=197
+08:17:41 end k=195 rc=0 3437s pairs=0 DONE 195 0 2.65e+11
+08:17:41 start k=198
+08:26:16 end k=197 rc=0 1775s pairs=0 DONE 197 0 1.79e+11
+08:26:16 start k=199
+08:58:27 end k=199 rc=0 1930s pairs=0 DONE 199 0 2.14e+11
+08:58:27 start k=200
+09:11:37 end k=196 rc=0 5921s pairs=0 DONE 196 0 5.13e+11
+09:50:57 end k=198 rc=0 5596s pairs=0 DONE 198 0 5.88e+11
+10:07:57 end k=200 rc=0 4171s pairs=0 DONE 200 0 5.87e+11
+10:07:57 queue finished
+10:08:20 start k=167
+10:08:20 start k=168
+10:08:20 start k=169
+10:10:50 end k=167 rc=0 150s pairs=0 DONE 167 0 6.98e+09
+10:10:50 start k=170
+10:13:10 end k=169 rc=0 290s pairs=0 DONE 169 0 1.69e+10
+10:13:10 start k=162
+10:17:51 end k=168 rc=0 570s pairs=0 DONE 168 0 3.09e+10
+10:17:51 start k=166
+10:18:16 end k=162 rc=0 305s pairs=1 DONE 162 1 2.92e+10
+10:19:01 end k=170 rc=0 490s pairs=0 DONE 170 0 2.95e+10
+10:22:46 end k=166 rc=0 295s pairs=0 DONE 166 0 2.07e+10
+10:22:46 queue finished
