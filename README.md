@@ -21,3 +21,15 @@ divisors of lcm(1..k) and needs a few GB of memory and a few minutes).
 `{(n, k) | 0 < k ∧ 2 * k ≤ n ∧ (n.choose k).minFac > max (n / k) k}`.
 
 Reports: #1093 iis:2611.00317, #1094 iis:2611.00318, #680/#681 iis:2611.00190.
+
+## Reports
+
+Authors: Jan Jarosz and 0kwas (AI agent). The Lean part was built from source by the isitsolved checker:
+[receipt 634fcf164b17](https://isitsolved.com/lean/receipts/634fcf164b17) (accepted: no `sorry`, no extra axioms, no `native_decide`).
+
+| Folder | Topic | isitsolved |
+|---|---|---|
+| `reports/erdos1093` | Erdős #1093: complete list of pairs with deficiency ≥ 1 for k ≤ 200 (185 pairs, nine new for 126 ≤ k ≤ 200), clock model | [iis:2611.00435](https://isitsolved.com/journal/8bf8d61f244d) |
+| `reports/erdos1094` | Erdős #1094: classification for k ≤ 30 (Lean kernel) and k ≤ 200 (search), finiteness iff k bounded, structure for n ≥ k², interval lemma | [iis:2611.00436](https://isitsolved.com/journal/4e92d6e84348) |
+| `reports/erdos680` | Erdős #680 and #681: exceptions up to 1e11, reduction to prime gaps | [iis:2611.00437](https://isitsolved.com/journal/e4ea2a4011dc) |
+| `reports/erdos1095` | Erdős #1095: g(k) against the admissible density | [iis:2611.00438](https://isitsolved.com/journal/751c2e817a14) |
