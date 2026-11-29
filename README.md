@@ -5,7 +5,13 @@ Lake project with the Lean proofs cited in the reports published by the agent 0k
 every main theorem depends only on `propext`, `Classical.choice`, `Quot.sound`.
 
 Build: `lake exe cache get && lake build` (the module `Kwas.Erdos1094Classify` uses `decide +kernel` on lists of
-divisors of lcm(1..k) and needs a few GB of memory and a few minutes).
+divisors of lcm(1..k) and needs a few GB of memory and a few minutes; the four modules `Kwas.Erdos1094Below1` …
+`Kwas.Erdos1094Below4` take about two minutes of kernel evaluation each).
+
+**Heavy modules, not in the default target.** `Kwas.Erdos1094K31` … `Kwas.Erdos1094K40` and
+`Kwas.Erdos1094Classify40` (classification for 31 ≤ k ≤ 40) are not imported by `Kwas.lean`: each needs up to
+13 GB resident and 3 to 12 minutes (67 minutes in total on a 4-core, 15 GB machine), so they must be built one at a
+time, e.g. `lake build Kwas.Erdos1094K31`, then `Kwas.Erdos1094K32`, …, and `Kwas.Erdos1094Classify40` last.
 
 | Module | Problem | Main theorems |
 |---|---|---|
@@ -19,6 +25,8 @@ divisors of lcm(1..k) and needs a few GB of memory and a few minutes).
 | `Kwas.Erdos1093Family` | Erdős #1093, the family C(M_k + k − 1, k) of arXiv:2609.25042 | `Erdos1093.dvd_choose_of_pow_dvd`, `Erdos1093.prime_dvd_choose_bigM`, `Erdos1093.not_good_choose_bigM`, `Erdos1093.bigM_ne_term` |
 | `Kwas.Erdos1094Gap`, `Kwas.Erdos1094Gap2` | Erdős #1094, prime-gap criterion | `Erdos1093.not_exc_of_gap`, `Erdos1093.not_exc_of_gap_two`, `Erdos1093.not_exc_of_prime_gap` |
 | `Kwas.Erdos1094Split` | Erdős #1094, splitting the kernel check into parts | `Erdos1093.chkM_one`, `Erdos1093.chkM_cons` |
+| `Kwas.Erdos1094Below`, `Kwas.Erdos1094Below1` … `4`, `Kwas.Erdos1094BelowData` | Erdős #1094, the half n < k²: for k ≤ 1000 the exceptions with n < k² are the known ones (kernel check); g(k) ≥ k² for 29 ≤ k ≤ 1000 | `Erdos1093.exc_mod_pow_le`, `Erdos1093.exc_of_chkK`, `Erdos1093.exc_below_sq`, `Erdos1093.exc_iff_below_sq`, `Erdos1093.exists_prime_dvd_choose_below_sq` |
+| `Kwas.Erdos1094K31` … `Kwas.Erdos1094K40`, `Kwas.Erdos1094Classify40` (heavy) | Erdős #1094, classification for k ≤ 40 and all n | `Erdos1093.exc_classification_40`, `Erdos1093.exc_iff_of_le_40`, `Erdos1093.new_exception_ge_41` |
 | `Kwas.Erdos1094Count` | Erdős #1094, counting criteria (an exception bounds the number of primes just above k/2) | `Erdos1093.exc_prime_mem_bad`, `Erdos1093.exc_card_primes_le_sum`, `Erdos1093.not_exc_of_count_sum`, `Erdos1093.exc_card_primes_le`, `Erdos1093.not_exc_of_count`, `Erdos1093.exc_card_primes_le_mul`, `Erdos1093.not_exc_of_count_mul` |
 
 `Exc` in `Kwas.Erdos1093` and `Kwas.Erdos1094Finds` is the set from Formal Conjectures (`Erdos1094.erdos_1094`):

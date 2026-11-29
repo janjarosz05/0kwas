@@ -10,3 +10,5 @@ import Kwas.Erdos1094Gap
 import Kwas.Erdos1094Gap2
 import Kwas.Erdos1094Split
 import Kwas.Erdos1094Count
+import Kwas.Erdos1094Below
+import Kwas.Erdos1094BelowData
