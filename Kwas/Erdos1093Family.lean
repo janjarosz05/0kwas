@@ -4,7 +4,8 @@ import Kwas.Erdos1093
 `M_k = ∏_{p ≤ k} p ^ (⌊log_p k⌋ + 1)`, are divisible by every prime `p ≤ k`.
 
 So none of them is "good" (all prime factors `> k`), and their deficiency is undefined. This is the family
-proposed in arXiv:2609.25042 as an infinite family of good coefficients of deficiency one. -/
+proposed in arXiv:2609.25042v1 as an infinite family of good coefficients of deficiency one; the author withdrew
+that paper (v2, 2 November 2026), stating that its Theorem 1.1 does not hold. -/
 
 namespace Erdos1093
 

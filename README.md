@@ -22,7 +22,7 @@ time, e.g. `lake build Kwas.Erdos1094K31`, then `Kwas.Erdos1094K32`, …, and `K
 | `Kwas.Erdos1094Rule` | Erdős #1094, kill rule | `Erdos1094Rule.not_dvd_choose_iff_passes`, `Erdos1094Rule.mem_Exc_iff` |
 | `Kwas.Erdos1094Finds` | Erdős #1094, the 14 known exceptions | `Erdos1094Finds.exc_7_3` … `Erdos1094Finds.exc_284_28` |
 | `Kwas.Erdos680` | Erdős #680 | `Erdos680.prime_far_of_bad`, `Erdos680.long_gap_of_bad` |
-| `Kwas.Erdos1093Family` | Erdős #1093, the family C(M_k + k − 1, k) of arXiv:2609.25042 | `Erdos1093.dvd_choose_of_pow_dvd`, `Erdos1093.prime_dvd_choose_bigM`, `Erdos1093.not_good_choose_bigM`, `Erdos1093.bigM_ne_term` |
+| `Kwas.Erdos1093Family` | Erdős #1093, the family C(M_k + k − 1, k) of arXiv:2609.25042v1 (a paper withdrawn by its author on 2 November 2026) | `Erdos1093.dvd_choose_of_pow_dvd`, `Erdos1093.prime_dvd_choose_bigM`, `Erdos1093.not_good_choose_bigM`, `Erdos1093.bigM_ne_term` |
 | `Kwas.Erdos1094Gap`, `Kwas.Erdos1094Gap2` | Erdős #1094, prime-gap criterion | `Erdos1093.not_exc_of_gap`, `Erdos1093.not_exc_of_gap_two`, `Erdos1093.not_exc_of_prime_gap` |
 | `Kwas.Erdos1094Split` | Erdős #1094, splitting the kernel check into parts | `Erdos1093.chkM_one`, `Erdos1093.chkM_cons` |
 | `Kwas.Erdos1094Below`, `Kwas.Erdos1094Below1` … `4`, `Kwas.Erdos1094BelowData` | Erdős #1094, the half n < k²: for k ≤ 1000 the exceptions with n < k² are the known ones (kernel check); g(k) ≥ k² for 29 ≤ k ≤ 1000 | `Erdos1093.exc_mod_pow_le`, `Erdos1093.exc_of_chkK`, `Erdos1093.exc_below_sq`, `Erdos1093.exc_iff_below_sq`, `Erdos1093.exists_prime_dvd_choose_below_sq` |
