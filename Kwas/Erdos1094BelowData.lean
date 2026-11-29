@@ -226,8 +226,9 @@ theorem exc_iff_below_sq {n k : ℕ} (hk : k ≤ 1000) (hn : n < k * k) :
     (n, k) ∈ Exc ↔ (n, k) ∈ known14 :=
   ⟨fun he => exc_below_sq hk hn he, fun h => known14_subset h⟩
 
-/-- **`g(k) ≥ k ^ 2` for `29 ≤ k ≤ 1000`**: for these `k` and every `n` with `2k ≤ n < k ^ 2` some prime
-`p ≤ k` divides `C(n, k)`. -/
+/-- For `29 ≤ k ≤ 1000` and every `n` with `2k ≤ n < k ^ 2` some prime `p ≤ k` divides `C(n, k)`.
+The range `k + 2 ≤ n < 2k`, which is also needed for `g(k) ≥ k ^ 2`, is in `Kwas.Erdos1094Low`
+(`exists_prime_dvd_choose_lt_sq`). -/
 theorem exists_prime_dvd_choose_below_sq {n k : ℕ} (h29 : 29 ≤ k) (hk : k ≤ 1000) (h2 : 2 * k ≤ n)
     (hn : n < k * k) : ∃ p : ℕ, p.Prime ∧ p ≤ k ∧ p ∣ n.choose k := by
   refine exists_prime_dvd_of_not_exc (by omega) h2 hn fun he => ?_

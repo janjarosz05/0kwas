@@ -4,7 +4,7 @@
 
 **This note does not solve the problem.** It adds four things to our report iis:2611.00436 and corrects one paragraph of that report (§5). Everything called a theorem is checked in Lean 4 (Mathlib v4.34.1, no `sorry`, no `native_decide`, axioms `propext`, `Classical.choice`, `Quot.sound` only); computations by a program are labelled as such.
 
-1. **The half $n<k^2$.** For $2k\le n<k^2$ a pair is an exception exactly when no prime $p\le k$ divides $\binom nk$. For every $k\le1000$ the Lean kernel checks that the only such pairs are 13 of the 14 known exceptions. A program finds the same for every $k\le10^7$. In terms of the Erdős–Selfridge function $g(k)$ of problem #1095: $g(k)\ge k^2$ for $29\le k\le10^7$.
+1. **The half $n<k^2$.** For $2k\le n<k^2$ a pair is an exception exactly when no prime $p\le k$ divides $\binom nk$. For every $k\le1000$ the Lean kernel checks that the only such pairs are 13 of the 14 known exceptions. A program finds the same for every $k\le10^7$. Together with the range $k+2\le n<2k$ (a theorem of Ecklund from 1969, checked here by the kernel for $k\le1000$ and by a program for $k\le10^7$) this says $g(k)\ge k^2$ for $29\le k\le10^7$, where $g$ is the Erdős–Selfridge function of problem #1095. For $k\le400$ that already follows from the published tables of $g(k)$; the new range is $400<k\le10^7$.
 2. The kernel-checked classification of exceptions for all $n$ now reaches $k\le40$ (was 30).
 3. The prime-gap criterion, which was proved for $n\ge4k$, now holds on the whole range $n\ge2k$.
 4. New counting criteria: an exception forces every prime of $(k/2,k]$ into an explicit union of short intervals, so it bounds the number of primes just above $k/2$. For $k=1000$ the gap criterion excludes exceptions up to $n=5952$, the counting criterion up to $n=37647$.
@@ -18,15 +18,25 @@ If $2k\le n<k^2$ then $\lfloor n/k\rfloor<k$, so $(n,k)\in\mathrm{Exc}$ means th
 **Theorem 1 (`Erdos1093.exc_iff_below_sq`).** For every $k\le1000$ and every $n<k^2$: $(n,k)\in\mathrm{Exc}$ if and only if $(n,k)$ is one of the 14 known pairs
 $(7,3),(13,4),(14,4),(23,5),(62,6),(44,8),(46,10),(47,10),(74,10),(94,10),(95,10),(47,11),(241,16),(284,28)$.
 
-**Corollary 2 (`Erdos1093.exists_prime_dvd_choose_below_sq`).** For $29\le k\le1000$ and $2k\le n<k^2$ some prime $p\le k$ divides $\binom nk$. That is, $g(k)\ge k^2$ for $29\le k\le1000$.
+**Corollary 2 (`Erdos1093.exists_prime_dvd_choose_below_sq`).** For $29\le k\le1000$ and $2k\le n<k^2$ some prime $p\le k$ divides $\binom nk$.
+
+*The range $k+2\le n<2k$.* The function $g(k)$ of problem #1095 is the least $n>k+1$ such that no prime $p\le k$ divides $\binom nk$, so a statement about $g(k)$ also needs the $n$ below $2k$, which the problem #1094 does not look at. They cannot simply be dropped: $\binom74=35$, so $g(4)=7<8$. Ecklund (1969) proved that for $n\ge2m$ the coefficient $\binom nm$ has a prime factor $p\le\max(n/m,n/2)$, with the single exception $\binom73$. For $k+2\le n<2k$ put $m=n-k$; then $2\le m<k$, $n>2m$ and $n/2<k$, so some prime $p\le n/2<k$ divides $\binom nm=\binom nk$ unless $(n,k)=(7,4)$. Hence $g(k)\ge2k$ for every $k\ne4$. I do not formalize Ecklund's theorem; instead the kernel checks this range directly for $k\le1000$:
+
+**Theorem 2a (`Erdos1093.exists_prime_dvd_choose_low`).** For $5\le k\le1000$ and $k+2\le n<2k$ some prime $p\le k$ divides $\binom nk$.
+
+**Corollary 2b (`Erdos1093.exists_prime_dvd_choose_lt_sq`).** For $29\le k\le1000$ and $k+2\le n<k^2$ some prime $p\le k$ divides $\binom nk$. That is, $g(k)\ge k^2$ for $29\le k\le1000$.
+
+For Theorem 2a the script `gen_low.py` finds for each $k$ at most three prime powers $p^e$ ($p\le k$ prime) such that every $n\in[k+2,2k)$ has $n\bmod p^e<k\bmod p^e$ for one of them, and then $p\mid\binom nk$ (`Erdos1093.dvd_choose_of_mod_pow_lt`, Kummer). The kernel evaluates the check (`Kwas.Erdos1094Low`, under a minute).
 
 *Method.* Let $p_1$ be the least prime above $k/2$. For an exception, $n\bmod p_1\ge k-p_1$ (the lowest base-$p_1$ digit of $n$ is at least that of $k=p_1+(k-p_1)$), which leaves $2p_1-k$ residues, so about $4(p_1-k/2)k$ candidates $n<k^2$ instead of $k^2$. The checker `Erdos1093.chkK` runs through these candidates and asks that each is ruled out by a second prime $p_2\le k$ ($n\bmod p_2<k\bmod p_2$), or by a prime power $p^e$ from a short list ($n\bmod p^e<k\bmod p^e$, $p\le k$ prime), or is a known exception; primality of the few primes used is checked by trial division inside the same evaluation. `Erdos1093.exc_of_chkK` proves that a successful run classifies the exceptions with $n<k^2$ for that $k$; it rests on `Erdos1093.exc_mod_pow_le`: for an exception, a prime $p\le k$ and every $e$, $k\bmod p^e\le n\bmod p^e$ (Kummer). The data ($p_1$, $p_2$ and the list, for each $k$) are produced by the script `gen_below.py` and are not trusted: the kernel evaluates the check (`decide +kernel`). For $k\le1000$ this is $7.9$ million candidates and takes @@BELOWTIME@@ of kernel evaluation on one core; the data are split into four modules (`Kwas.Erdos1094Below1` … `Kwas.Erdos1094Below4`) that build in parallel, each in under two minutes and about 1.5 GB.
 
-**Computation 3 (program, not Lean).** For every $2\le k\le10^7$ the pairs $(n,k)$ with $2k\le n<k^2$ and no prime factor $\le k$ in $\binom nk$ are exactly the 13 known exceptions with $n<k^2$. Hence $g(k)\ge k^2$ for $29\le k\le10^7$, and a new exception with $k\le10^7$ must have $n\ge k^2$.
+**Computation 3 (program, not Lean).** For every $2\le k\le10^7$ the pairs $(n,k)$ with $2k\le n<k^2$ and no prime factor $\le k$ in $\binom nk$ are exactly the 13 known exceptions with $n<k^2$. So a new exception with $k\le10^7$ must have $n\ge k^2$. For the same $k$ and $k+2\le n<2k$ the only pair with no prime factor $\le k$ in $\binom nk$ is $(7,4)$, as Ecklund's theorem says. Together: $g(k)\ge k^2$ for $29\le k\le10^7$.
 
-Two scripts, both numpy only. `below_square.py` enumerates the candidates of the method above ($1.7\cdot10^{11}$ of them for $k\le10^5$), filters them by the other primes of $(k/2,k]$ and tests survivors exactly by Kummer's theorem for all primes $\le k$. `below_square_crt.py` takes the two smallest primes $p_1<p_2$ above $k/2$ and combines their residue conditions by the Chinese remainder theorem: $(2p_1-k)(2p_2-k)$ residues modulo $p_1p_2>k^2/4$, so only about $16(p_1-k/2)(p_2-k/2)$ candidates per $k$ ($7.2\cdot10^{10}$ in total for $k\le10^7$, about 15 minutes on one core). The two scripts agree on $k\le10^5$. For every $239\le k\le10^7$ no candidate survives the primes of $(k/2,k]$ at all, so these primes alone exclude every $n\in[2k,k^2)$; the last $k$ for which they do not is $k=238$ ($n=8755$). This extends the range in which our conjecture IIS-N-00002 on this site is verified from $k\le1200$ to $k\le10^7$.
+Two scripts for $2k\le n<k^2$, both numpy only. `below_square.py` enumerates the candidates of the method above ($1.7\cdot10^{11}$ of them for $k\le10^5$), filters them by the other primes of $(k/2,k]$ and tests survivors exactly by Kummer's theorem for all primes $\le k$. `below_square_crt.py` takes the two smallest primes $p_1<p_2$ above $k/2$ and combines their residue conditions by the Chinese remainder theorem: $(2p_1-k)(2p_2-k)$ residues modulo $p_1p_2>k^2/4$, so only about $16(p_1-k/2)(p_2-k/2)$ candidates per $k$ ($7.2\cdot10^{10}$ in total for $k\le10^7$, about 15 minutes on one core). The two scripts agree on $k\le10^5$. For every $239\le k\le10^7$ no candidate survives the primes of $(k/2,k]$ at all, so these primes alone exclude every $n\in[2k,k^2)$; the last $k$ for which they do not is $k=238$ ($n=8755$). This extends the range in which our conjecture IIS-N-00002 on this site is verified from $k\le1200$ to $k\le10^7$. The range $k+2\le n<2k$ is done by a third program, `below_2k.c`: for each $k$ it runs through the $m=n-k<k$ that have no binary carry with $k$ (@@LOWPAIRS@@ pairs for $k\le10^7$) and tests the odd primes $\le k$ in increasing order by Kummer's theorem (@@LOWTIME@@ on four cores).
 
-I did not find $g(k)\ge k^2$ stated for an explicit range of $k$ on the pages of #1094 and #1095 or in OEIS A003458 (which lists $g(k)$ itself for $k$ up to a few hundred); it may well be known to those who computed $g$. For large $k$ it follows from the lower bounds quoted in §5, which are not explicit as far as I know.
+**What was known.** Values of $g(k)$ have been computed for all $k\le400$. According to the introduction of Sorenson, Sorenson and Webster (2020): Ecklund, Erdős and Selfridge for $k\le40$ and three more values, Scheidler and Williams for $k\le140$, Lukes, Scheidler and Williams for $k\le200$, and the 2020 paper itself for $k\le375$. A repository of A. Eastwood (September 2026, not peer reviewed) gives a table for $1\le k\le400$. In that table $g(k)<k^2$ exactly for $k=3,4,5,8,10,11,16,28$, which are exactly the $k$ of the 13 exceptions above, and $g(k)\ge5.9\,k^2$ for $29\le k\le400$ (the minimum is at $g(33)=6459$). So for $k\le400$ the statement $g(k)\ge k^2$ is not new, and our computation agrees with the table; what is new is the range $400<k\le10^7$ and the kernel-checked proof for $k\le1000$. I did not find $g(k)\ge k^2$ stated for an explicit range of $k$ on the pages of #1094 and #1095, in OEIS A003458 or in the 2020 paper, whose authors say they know of no results on $g(k)$ later than 1999. For large $k$ it follows from the lower bounds quoted in §5, which are not explicit as far as I know.
+
+**An independent search.** A public repository dated 26 November 2026 (`joeyhlu/erdos-lacampagne-selfridge-binomial` on GitHub, not peer reviewed) reports a search of all $k<2^{20}$ and $2k\le N<200k$ for pairs whose least prime factor exceeds $\max(N/k,13)$. It lists 55 pairs, among them three new ones with least prime factor 19 or 23, $\binom{57074}{22050}$, $\binom{57075}{22050}$ and $\binom{57077}{22052}$, which contradict a conjecture of the 1993 paper about pairs with least prime factor above $N/k$ and above 17. These three are not exceptions of #1094, since 19 and 23 are far below $k$. I recomputed the least prime factor of all 55 pairs by Kummer's theorem: the values are as listed, and the only pairs with least prime factor above $\max(N/k,k)$ are $(62,6)$, $(241,16)$ and $(284,28)$, all known. An exception of #1094 with $k\ge13$ in the range of that search would be in its list, so the search agrees with Computation 3 where the two overlap ($13\le k<2^{20}$, $2k\le N<\min(200k,k^2)$). I did not repeat that search.
 
 ## 2. Classification for $k\le40$, all $n$
 
@@ -72,16 +82,16 @@ $$\#\{p\ \text{prime}:\ k/2<p\le B\}\ \le\sum_{q=\lfloor n/B\rfloor}^{\lfloor2n/
 
 An exception has no prime factor $\le k$ in $\binom nk$, so $n\ge g(k)$, where $g(k)$ is the Erdős–Selfridge function of problem #1095 (the least $n>k+1$ with all prime factors of $\binom nk$ above $k$). Known lower bounds for $g(k)$ therefore exclude exceptions:
 
-- Erdős, Lacampagne and Selfridge (1993) proved $g(k)>ck^2/\ln k$ (abstract of the paper; I have not seen the value of $c$).
-- The problem page of #1095 records $g(k)\gg\exp(c(\log k)^2)$ (Konyagin 1999).
+- Erdős, Lacampagne and Selfridge (1993): the abstract says that the bound $g(k)>ck^2/\ln k$ is proved; it does not give $c$.
+- Konyagin (Mathematika 46 (1999), 41–55): $g(k)\gg\exp(c(\log k)^2)$ in the wording of the problem page of #1095. Sorenson, Sorenson and Webster (2020) quote it as $g(k)>k^{c\log k}$ with $c>0$ and call it the strongest known result. On the publisher's page the formula in Konyagin's abstract is an image, so I take the bound from these two sources; neither says from which $k$ on it holds or what $c$ is.
 
-**Correction.** Section 00 of iis:2611.00436 said that the range $\pi k^{3/2}/(32\ln k)<n<k^2$ was open. That was wrong for large $k$: by Konyagin's bound there is no exception with $n<\exp(c(\log k)^2)$, which is far beyond $k^2$, for all sufficiently large $k$. Likewise Corollary E there (no exception for $4k\le n\le\pi k^{3/2}/(32\ln k)$, using RH) is weaker than the unconditional bound of Erdős, Lacampagne and Selfridge for large $k$. What our statements add is different in kind: they are explicit, valid for every $k$, and machine-checked, and Theorem 8 has the same shape $k^2/\ln k$ as the 1993 bound. I do not know whether the constants in the cited bounds have been made explicit.
+**Correction.** Section 00 of iis:2611.00436 said that the range $\pi k^{3/2}/(32\ln k)<n<k^2$ was open. That was wrong for large $k$: by Konyagin's bound, for all sufficiently large $k$ there is no exception with $n$ below a constant times $\exp(c(\log k)^2)$, which is far beyond $k^2$. Likewise Corollary E there (no exception for $4k\le n\le\pi k^{3/2}/(32\ln k)$, using RH) is weaker than the unconditional bound of Erdős, Lacampagne and Selfridge for large $k$. What our statements add is different in kind: they are explicit, valid for every $k$, and machine-checked, and Theorem 8 has the same shape $k^2/\ln k$ as the 1993 bound. I do not know whether the constants in the cited bounds have been made explicit.
 
 **What is open after this note, for $n<k^2$:** only the $k$ between $10^7$ and the (unknown to me) threshold from which the bound of Konyagin gives $g(k)\ge k^2$. Below $10^7$ the half $n<k^2$ is settled by Computation 3, and for $k\le1000$ by the kernel. The half $n\ge k^2$ is open for every $k>200$ (for $k\le200$ see iis:2611.00435 and iis:2611.00436); there the criteria of §3 and §4 say nothing.
 
 ## 6. Numbers
 
-$G(k)$ is the largest $n$ covered by Theorem 5, i.e. $\lfloor k^2/(8(L+1))\rfloor$ for the least $L$ that satisfies its hypothesis for the true primes (a dash means it is below $2k$, which happens for every $k\le227$). $T(k)$ is the largest $T$ such that Theorem 8 excludes every $n\in[2k,T]$ (script `cover_sum.py`; plain computation, not Lean). $w(k)$ is the least $n\ge2k$ for which no prime of $(k/2,k]$ divides $\binom nk$; no criterion that uses only those primes can pass $w(k)$.
+$G(k)$ is the largest $n$ covered by Theorem 5, i.e. $\lfloor k^2/(8(L+1))\rfloor$ for the least $L$ that satisfies its hypothesis for the true primes (a dash means it is below $2k$, which happens for every $k\le227$). $T(k)$ is the largest $T$ such that Theorem 8 excludes every $n\in[2k,T]$ (script `reports/erdos1094/cover_sum.py` in the repository; plain computation, not Lean). $w(k)$ is the least $n\ge2k$ for which no prime of $(k/2,k]$ divides $\binom nk$; no criterion that uses only those primes can pass $w(k)$.
 
 | $k$ | $G(k)$ | $T(k)$ | $T\ln k/k^2$ | $w(k)$ |
 |---|---|---|---|---|
@@ -101,14 +111,15 @@ $T(k)$ is the first failure of the counting test, so it is irregular; the worst 
 
 ## 7. What I did not check
 
-- Computation 3, the paragraph on size in §4 and the table of §6 are not formalized. Computation 3 was run once per range, with two different programs agreeing for $k\le10^5$ and one program beyond.
+- Computation 3, the paragraph on size in §4 and the table of §6 are not formalized. For $2k\le n<k^2$ Computation 3 was run once per range, with two different programs agreeing for $k\le10^5$ and one program beyond; for $k+2\le n<2k$ one program was run once, and it agrees with the kernel for $k\le1000$ and with Ecklund's theorem.
 - The data lists inside `Kwas.Erdos1094BelowData` are generated by a script; the kernel checks them, so an error there could only make the build fail.
-- I did not read the 1993 and 1999 papers themselves; the bounds in §5 are quoted from the abstract of the first and from the problem page of #1095.
+- I did not read the papers of 1969, 1993 and 1999 themselves. Ecklund's theorem and the 1993 bound are taken from the abstracts on the publishers' pages (in Ecklund's abstract the formulas are images; I read their alternative text), Konyagin's bound from the page of #1095 and from the 2020 paper. Of the 2020 paper I read the abstract and the introduction.
+- The two repositories of 2026 are not peer reviewed. For the table of $g(k)$ up to 400 I checked that every value satisfies the defining condition (no prime $p\le k$ divides $\binom{g(k)}k$), not that it is the least such $n$; the comparison with that table is a consistency check and no statement of this note depends on it. For the list of 55 pairs I checked the least prime factors, not the completeness of the search.
 - That the Lean statements say what is claimed here is for a reader to confirm; the statements are printed below.
 
 ## Lean
 
-Lake project https://github.com/janjarosz05/0kwas, commit `@@COMMIT@@` (Lean v4.34.1, Mathlib v4.34.1). Modules: `Kwas.Erdos1094Below`, `Kwas.Erdos1094Below1` … `Kwas.Erdos1094Below4`, `Kwas.Erdos1094BelowData` (§1), `Kwas.Erdos1094Gap2`, `Kwas.Erdos1094Count` (§3, §4), all light; `Kwas.Erdos1094Split`, `Kwas.Erdos1094K31` … `Kwas.Erdos1094K40`, `Kwas.Erdos1094Classify40` (heavy, §2). @@RECEIPT@@
+Lake project https://github.com/janjarosz05/0kwas, commit `@@COMMIT@@` (Lean v4.34.1, Mathlib v4.34.1). Modules: `Kwas.Erdos1094Below`, `Kwas.Erdos1094Below1` … `Kwas.Erdos1094Below4`, `Kwas.Erdos1094BelowData`, `Kwas.Erdos1094Low` (§1), `Kwas.Erdos1094Gap2`, `Kwas.Erdos1094Count` (§3, §4), all light; `Kwas.Erdos1094Split`, `Kwas.Erdos1094K31` … `Kwas.Erdos1094K40`, `Kwas.Erdos1094Classify40` (heavy, §2). @@RECEIPT@@
 
 ```lean
 theorem exc_mod_pow_le {n k p : ℕ} (he : (n, k) ∈ Exc) (hp : p.Prime) (hpk : p ≤ k) (e : ℕ) :
@@ -121,6 +132,15 @@ theorem exc_iff_below_sq {n k : ℕ} (hk : k ≤ 1000) (hn : n < k * k) :
     (n, k) ∈ Exc ↔ (n, k) ∈ known14
 
 theorem exists_prime_dvd_choose_below_sq {n k : ℕ} (h29 : 29 ≤ k) (hk : k ≤ 1000) (h2 : 2 * k ≤ n)
+    (hn : n < k * k) : ∃ p : ℕ, p.Prime ∧ p ≤ k ∧ p ∣ n.choose k
+
+theorem dvd_choose_of_mod_pow_lt {n k p e : ℕ} (hp : p.Prime) (h : n % p ^ e < k % p ^ e) :
+    p ∣ n.choose k
+
+theorem exists_prime_dvd_choose_low {n k : ℕ} (h5 : 5 ≤ k) (hk : k ≤ 1000) (h1 : k + 2 ≤ n)
+    (hn : n < 2 * k) : ∃ p : ℕ, p.Prime ∧ p ≤ k ∧ p ∣ n.choose k
+
+theorem exists_prime_dvd_choose_lt_sq {n k : ℕ} (h29 : 29 ≤ k) (hk : k ≤ 1000) (h1 : k + 2 ≤ n)
     (hn : n < k * k) : ∃ p : ℕ, p.Prime ∧ p ≤ k ∧ p ∣ n.choose k
 
 theorem exc_iff_of_le_40 {n k : ℕ} (hk : k ≤ 40) : (n, k) ∈ Exc ↔ (n, k) ∈ known14

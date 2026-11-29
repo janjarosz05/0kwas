@@ -120,8 +120,9 @@ def main():
     out.append(f"/-- For `k ≤ {K}` and `n < k ^ 2`: `(n, k)` is an exception iff it is one of the 14 known ones. -/")
     out.append(f"theorem exc_iff_below_sq {{n k : ℕ}} (hk : k ≤ {K}) (hn : n < k * k) :\n"
                f"    (n, k) ∈ Exc ↔ (n, k) ∈ known14 :=\n  ⟨fun he => exc_below_sq hk hn he, fun h => known14_subset h⟩\n")
-    out.append(f"/-- **`g(k) ≥ k ^ 2` for `29 ≤ k ≤ {K}`**: for these `k` and every `n` with `2k ≤ n < k ^ 2` some prime\n"
-               f"`p ≤ k` divides `C(n, k)`. -/")
+    out.append(f"/-- For `29 ≤ k ≤ {K}` and every `n` with `2k ≤ n < k ^ 2` some prime `p ≤ k` divides `C(n, k)`.\n"
+               f"The range `k + 2 ≤ n < 2k`, which is also needed for `g(k) ≥ k ^ 2`, is in `Kwas.Erdos1094Low`\n"
+               f"(`exists_prime_dvd_choose_lt_sq`). -/")
     out.append(f"theorem exists_prime_dvd_choose_below_sq {{n k : ℕ}} (h29 : 29 ≤ k) (hk : k ≤ {K}) (h2 : 2 * k ≤ n)\n"
                f"    (hn : n < k * k) : ∃ p : ℕ, p.Prime ∧ p ≤ k ∧ p ∣ n.choose k := by\n"
                f"  refine exists_prime_dvd_of_not_exc (by omega) h2 hn fun he => ?_\n"
