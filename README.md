@@ -16,6 +16,9 @@ divisors of lcm(1..k) and needs a few GB of memory and a few minutes).
 | `Kwas.Erdos1094Rule` | Erdős #1094, kill rule | `Erdos1094Rule.not_dvd_choose_iff_passes`, `Erdos1094Rule.mem_Exc_iff` |
 | `Kwas.Erdos1094Finds` | Erdős #1094, the 14 known exceptions | `Erdos1094Finds.exc_7_3` … `Erdos1094Finds.exc_284_28` |
 | `Kwas.Erdos680` | Erdős #680 | `Erdos680.prime_far_of_bad`, `Erdos680.long_gap_of_bad` |
+| `Kwas.Erdos1093Family` | Erdős #1093, the family C(M_k + k − 1, k) of arXiv:2609.25042 | `Erdos1093.dvd_choose_of_pow_dvd`, `Erdos1093.prime_dvd_choose_bigM`, `Erdos1093.not_good_choose_bigM`, `Erdos1093.bigM_ne_term` |
+| `Kwas.Erdos1094Gap`, `Kwas.Erdos1094Gap2` | Erdős #1094, prime-gap criterion | `Erdos1093.not_exc_of_gap`, `Erdos1093.not_exc_of_gap_two`, `Erdos1093.not_exc_of_prime_gap` |
+| `Kwas.Erdos1094Split` | Erdős #1094, splitting the kernel check into parts | `Erdos1093.chkM_one`, `Erdos1093.chkM_cons` |
 
 `Exc` in `Kwas.Erdos1093` and `Kwas.Erdos1094Finds` is the set from Formal Conjectures (`Erdos1094.erdos_1094`):
 `{(n, k) | 0 < k ∧ 2 * k ≤ n ∧ (n.choose k).minFac > max (n / k) k}`.

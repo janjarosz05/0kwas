@@ -5,3 +5,7 @@ import Kwas.Erdos1094Classify
 import Kwas.Erdos1094Rule
 import Kwas.Erdos1094Finds
 import Kwas.Erdos680
+import Kwas.Erdos1093Family
+import Kwas.Erdos1094Gap
+import Kwas.Erdos1094Gap2
+import Kwas.Erdos1094Split
